@@ -202,7 +202,7 @@ function initCountdown() {
     const formTimer = document.getElementById('formCountdown');
     if (!heroTimer && !formTimer) return;
 
-    const DEADLINE = new Date('2026-01-11T23:59:59').getTime();
+    const DEADLINE = new Date('2027-01-04T12:00:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
@@ -634,7 +634,7 @@ const translations = {
             location: 'Willingen, Німеччина',
             title: 'Зимовий табір<br><em>для молодих сімей</em>',
             subtitle: 'Християнський табір для молодих пар — лижі, спорт, тренінги та духовне зростання разом.',
-            dates: 'Лютий 2027',
+            dates: '4–7 січня 2027',
             couples: 'до 30 сімей'
         },
         about: {
@@ -851,7 +851,7 @@ const translations = {
             },
             calendar: {
                 title: '📅 Додати в календар',
-                text: 'Зимовий табір 2027',
+                text: 'Зимовий табір 2027 (4–7 січня)',
                 add: 'Додати',
                 cancel: 'Скасувати'
             },
@@ -879,7 +879,7 @@ const translations = {
             location: 'Willingen, Германия',
             title: 'Зимний лагерь<br><em>для молодых семей</em>',
             subtitle: 'Христианский лагерь для молодых пар — лыжи, спорт, тренинги и духовный рост вместе.',
-            dates: 'Февраль 2027',
+            dates: '4–7 января 2027',
             couples: 'до 30 семей'
         },
         about: {
@@ -1096,7 +1096,7 @@ const translations = {
             },
             calendar: {
                 title: '📅 Добавить в календарь',
-                text: 'Зимний лагерь 2027',
+                text: 'Зимний лагерь 2027 (4–7 января)',
                 add: 'Добавить',
                 cancel: 'Отмена'
             },
