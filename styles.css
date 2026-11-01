@@ -453,28 +453,13 @@ body.alternative-design .btn-primary:focus-visible {
     outline-offset: 2px;
 }
 
-/* Glass Navigation & Tabs */
-body.alternative-design .nav,
-body.alternative-design .tabs-nav {
+/* Glass Navigation */
+body.alternative-design .nav {
     background: var(--nav);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--border);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-}
-
-body.alternative-design .tab-btn {
-    background: transparent;
-    border: none;
-    transition: all 0.25s ease;
-}
-
-body.alternative-design .tab-btn.active {
-    background: rgba(56, 189, 248, 0.20);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 0 16px var(--glow),
-        0 1px 0 rgba(255, 255, 255, 0.12) inset,
-        0 0 0 1px rgba(56, 189, 248, 0.3) inset;
 }
 
 /* Accordion Glass Capsules */
@@ -1125,13 +1110,37 @@ button.meta-item {
     }
 }
 
-/* Flip Cards - Clean 3D Implementation */
+/* ==========================================
+   2027 ABOUT FEATURE CARDS - Frosted Ice & Aurora
+   ========================================== */
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+    .about-features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .about-features {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-lg);
+    }
+}
+
 .flip-card {
     background-color: transparent;
     width: 100%;
-    height: 200px;
-    perspective: 1000px;
+    min-height: 250px;
+    height: 250px;
+    perspective: 1200px;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .flip-card-inner {
@@ -1139,19 +1148,20 @@ button.meta-item {
     width: 100%;
     height: 100%;
     text-align: center;
-    transition: transform 0.6s ease;
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-style: preserve-3d;
     touch-action: manipulation;
+    border-radius: var(--radius-xl);
 }
 
-/* Hover only on devices with hover capability (desktop) */
+/* Hover flip on desktop */
 @media (hover: hover) and (pointer: fine) {
     .flip-card:hover .flip-card-inner {
         transform: rotateY(180deg);
     }
 }
 
-/* Click-based flip works everywhere */
+/* Click/tap flip */
 .flip-card.flipped .flip-card-inner {
     transform: rotateY(180deg);
 }
@@ -1159,308 +1169,446 @@ button.meta-item {
 .flip-card-front,
 .flip-card-back {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: var(--space-md);
+    padding: 24px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: all 0.3s ease;
 }
 
+/* FRONT SIDE - Premium Frosted Crystal */
 .flip-card-front {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-    padding: 40px;
+    background: linear-gradient(155deg, rgba(14, 25, 48, 0.72) 0%, rgba(8, 16, 32, 0.88) 100%);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 
+        0 14px 36px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 20px rgba(56, 189, 248, 0.05);
 }
 
-.flip-card-back {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    transform: rotateY(180deg);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+/* Luminous top rim */
+.flip-card-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #38BDF8, #2DD4BF, transparent);
+    border-radius: 2px;
 }
 
-.flip-card-back p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 0;
+.feature-badge {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 2px 8px;
+    border-radius: 12px;
 }
 
-/* Feature Icon Styling */
-.feature-icon-img {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto var(--space-md);
-    display: block;
-    object-fit: contain;
-    /* Removed individual hover effect as the whole card flips now */
-    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.1));
-}
-
-.feature-card h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: var(--space-sm);
-    color: #ffffff;
-    letter-spacing: -0.01em;
-}
-
-/* Description text on the back */
-.feature-card p {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0;
-}
-
-.feature-card>* {
-    position: relative;
-    z-index: 2;
-}
-
-/* Removed :active transform - it conflicted with flip animation */
-
-.feature-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto var(--space-lg);
+.feature-icon-wrap {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(8, 16, 32, 0.4) 70%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 50%, #0D9488 100%);
-    border-radius: 16px;
-    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
 }
 
-.feature-icon svg {
-    width: 28px;
-    height: 28px;
-    color: white;
+.flip-card:hover .feature-icon-wrap {
+    transform: scale(1.06);
 }
 
-/* Simple SVG icons - no container */
-.feature-svg {
+.feature-icon-img {
     width: 48px;
     height: 48px;
-    margin: 0 auto var(--space-md);
-    color: rgba(255, 255, 255, 0.7);
-    stroke-width: 1.5;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
 
-/* PNG icons with transparent glass effect */
-/* The original .feature-icon-img and its hover effect are replaced by the new flip card styles */
+.flip-card-front h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
 
-.feature-card p {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin: 0;
+.flip-hint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 20px;
+    padding: 4px 12px;
+    transition: all 0.2s ease;
+}
+
+.flip-card:hover .flip-hint-pill {
+    background: rgba(56, 189, 248, 0.20);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #FFFFFF;
+}
+
+.hint-icon {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+.flip-card:hover .hint-icon {
+    transform: rotate(180deg);
+}
+
+/* BACK SIDE - Deep Aurora Frosted Card */
+.flip-card-back {
+    background: linear-gradient(155deg, rgba(10, 28, 54, 0.95) 0%, rgba(5, 14, 30, 0.98) 100%);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    transform: rotateY(180deg);
+    box-shadow: 
+        0 16px 44px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(45, 212, 191, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    justify-content: space-between;
+    padding: 22px 18px;
+}
+
+.back-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2DD4BF;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.flip-card-back p {
+    color: #E2E8F0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: auto 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.back-return-hint {
+    font-size: 0.7rem;
+    color: #94A3B8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.flip-card:hover .back-return-hint {
+    color: #38BDF8;
+}
+
+/* ==========================================
+   2027 PROGRAM SECTION - Modern Schedule Timeline
+   ========================================== */
+.program {
+    position: relative;
+    padding: var(--space-xl) 0;
 }
 
 .tabs {
-    max-width: 700px;
+    max-width: 860px;
     margin: 0 auto;
 }
 
+/* Tabs Nav - Floating Segmented Control */
 .tabs-nav {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px;
-    background: var(--glass-nav);
-    border: 1px solid var(--glass-nav-border);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(24px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 8px;
+    background: rgba(8, 16, 34, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.20);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+    .tabs-nav {
+        gap: 4px;
+        padding: 5px;
+    }
 }
 
 .tab-btn {
-    flex: 1;
-    min-height: var(--touch-min);
-    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 10px 8px;
     background: transparent;
-    border: none;
-    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: center;
     position: relative;
     -webkit-tap-highlight-color: transparent;
 }
 
-.tab-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--gradient-primary);
-    border-radius: var(--radius-md);
-    opacity: 0;
-    transition: opacity var(--transition-base);
-}
-
-.tab-btn.active::before {
-    opacity: 1;
-}
-
 .tab-btn:hover:not(.active) {
-    transform: var(--state-hover-lift);
-    background: var(--glass-nav);
-}
-
-.tab-btn:active {
-    transform: var(--state-press-scale);
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.16);
+    transform: translateY(-1px);
 }
 
 .tab-btn.active {
-    box-shadow: var(--glow-active);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.4) 0%, rgba(2, 132, 199, 0.3) 50%, rgba(13, 148, 136, 0.3) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 
+        0 4px 20px rgba(14, 165, 233, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .tab-day {
     display: block;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    margin-bottom: 2px;
-    position: relative;
-    z-index: 1;
-    transition: color var(--transition-base);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #94A3B8;
+    transition: color 0.2s ease;
 }
 
-.tab-title {
+.tab-btn.active .tab-day {
+    color: #FFFFFF;
+}
+
+.tab-date {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    color: var(--color-text-secondary);
+    color: #64748B;
+    transition: color 0.2s ease;
+}
+
+.tab-btn.active .tab-date {
+    color: #7DD3FC;
+}
+
+/* Tabs Content - Main Glassmorphic Schedule Card */
+.tabs-content {
+    margin-top: var(--space-lg);
+    background: linear-gradient(160deg, rgba(12, 22, 44, 0.80) 0%, rgba(6, 12, 26, 0.90) 100%);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: var(--radius-xl);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
     position: relative;
-    z-index: 1;
-    transition: color var(--transition-base);
 }
 
-.tab-btn.active .tab-day,
-.tab-btn.active .tab-title {
-    color: #fff;
+.tabs-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #38BDF8, #2DD4BF, transparent);
+    border-radius: 2px;
 }
-
 
 .tab-panel {
     display: none;
-    padding: var(--space-lg);
-    animation: tab-fade 0.4s ease-out;
+    padding: clamp(24px, 4vw, 40px);
+    animation: tab-slide-in 0.35s ease-out;
 }
 
 .tab-panel.active {
     display: block;
 }
 
-@keyframes tab-fade {
+@keyframes tab-slide-in {
     from {
         opacity: 0;
-        transform: translateX(10px);
+        transform: translateY(12px);
     }
-
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
 }
 
+/* Day Content Layout */
 .day-content {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
 }
 
-@media (min-width: 500px) {
-    .day-content {
-        flex-direction: row;
-        gap: var(--space-lg);
-    }
-}
-
 .day-icon {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(100, 181, 246, 0.2) 0%, rgba(126, 87, 194, 0.2) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(8, 16, 32, 0.5) 70%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 50%;
     padding: 14px;
-    box-shadow: 0 4px 16px rgba(100, 181, 246, 0.15),
-        0 1px 0 rgba(255, 255, 255, 0.1) inset;
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .day-icon svg {
     width: 100%;
     height: 100%;
-    stroke: white;
+    stroke: #7DD3FC;
+}
+
+@media (min-width: 640px) {
+    .day-content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--space-lg);
+    }
+}
+
+.day-details {
+    flex: 1;
 }
 
 .day-details h3 {
-    color: var(--color-text);
-    margin-bottom: var(--space-md);
     font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    color: #FFFFFF;
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
-/* Timeline */
+/* Visual Timeline with Connected Vertical Track */
 .timeline {
+    position: relative;
+    padding-left: 28px;
     list-style: none;
     margin-bottom: var(--space-md);
 }
 
-.timeline li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-sm);
-    padding: var(--space-sm) 0;
-    border-bottom: 1px solid var(--color-glass-border);
-    font-size: 0.95rem;
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(180deg, #38BDF8 0%, #2DD4BF 60%, rgba(45, 212, 191, 0.2) 100%);
+    border-radius: 2px;
 }
 
-.timeline li:last-child {
+.timeline li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: 12px;
     border-bottom: none;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.25s ease;
+}
+
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 10px #38BDF8, inset 0 0 2px #FFFFFF;
+    border: 2px solid #081022;
+}
+
+.timeline li:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.22);
+    transform: translateX(4px);
 }
 
 .time {
-    font-weight: 600;
-    color: var(--color-accent-light);
-    min-width: 50px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 16px;
+    padding: 4px 12px;
+    white-space: nowrap;
+    min-width: 68px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .event {
-    color: var(--color-text-secondary);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
 }
 
+/* Day Note Banner */
 .day-note {
-    padding: var(--space-sm) var(--space-sm);
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.85);
-    font-style: italic;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, rgba(45, 212, 191, 0.06) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-left: 4px solid #38BDF8;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    color: #F1F5F9;
+    font-style: normal;
+    margin-top: var(--space-md);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 /* ==========================================
