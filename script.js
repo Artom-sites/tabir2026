@@ -198,6 +198,10 @@ function initConfirmModal() {
  * COUNTDOWN TIMER - Registration deadline
  */
 function initCountdown() {
+    const heroTimer = document.getElementById('heroCountdown');
+    const formTimer = document.getElementById('formCountdown');
+    if (!heroTimer && !formTimer) return;
+
     const DEADLINE = new Date('2026-01-11T23:59:59').getTime();
 
     function updateCountdown() {
@@ -206,8 +210,6 @@ function initCountdown() {
 
         if (distance < 0) {
             // Deadline passed
-            const heroTimer = document.getElementById('heroCountdown');
-            const formTimer = document.getElementById('formCountdown');
             if (heroTimer) heroTimer.style.display = 'none';
             if (formTimer) formTimer.style.display = 'none';
             return;
@@ -442,10 +444,10 @@ function initScrollReveal(rootEl = document) {
         revealObserver.observe(el);
     });
 
-    // Also handle legacy .reveal sections
+    // Also handle legacy .reveal sections with generous rootMargin
     const sectionOptions = {
         root: null,
-        rootMargin: '0px 0px 100px 0px',
+        rootMargin: '0px 0px 400px 0px',
         threshold: 0
     };
 
@@ -461,6 +463,20 @@ function initScrollReveal(rootEl = document) {
     rootEl.querySelectorAll('.reveal:not(.visible)').forEach(el => {
         sectionObserver.observe(el);
     });
+
+    // If URL has a hash or element is near viewport, reveal immediately
+    if (window.location.hash) {
+        try {
+            const hashTarget = document.querySelector(window.location.hash);
+            if (hashTarget) {
+                hashTarget.scrollIntoView();
+                hashTarget.classList.add('visible', 'in-view');
+                hashTarget.querySelectorAll('.reveal, .scroll-reveal').forEach(el => {
+                    el.classList.add('visible', 'in-view');
+                });
+            }
+        } catch (e) {}
+    }
 }
 
 // Expose globally for dynamic content (e.g., "Show more" button)
@@ -609,7 +625,7 @@ function initGalleryVideos() {
 const translations = {
     ua: {
         page: {
-            title: 'Зимовий Табір у Горах | 4 дні для молодих сімей'
+            title: 'Зимовий Табір у Горах 2027 | 4 дні для молодих сімей'
         },
         nav: {
             langLabel: 'Змінити мову'
@@ -618,7 +634,7 @@ const translations = {
             location: 'Willingen, Німеччина',
             title: 'Зимовий табір<br><em>для молодих сімей</em>',
             subtitle: 'Християнський табір для молодих пар — лижі, спорт, тренінги та духовне зростання разом.',
-            dates: '9–12 лютого',
+            dates: 'Лютий 2027',
             couples: 'до 30 сімей'
         },
         about: {
@@ -655,7 +671,7 @@ const translations = {
                 day4: 'День 4'
             },
             day1: {
-                title: 'Понеділок, 9 лютого',
+                title: 'Понеділок',
                 event1: 'Заїзд та заселення',
                 event2: 'Спільна вечеря',
                 event3: 'Програма табору, бесіда, розкриття теми',
@@ -663,7 +679,7 @@ const translations = {
                 note: 'Заїзд 👋'
             },
             day2: {
-                title: 'Вівторок, 10 лютого',
+                title: 'Вівторок',
                 event1: 'Сніданок',
                 event2: 'Ранкове зібрання',
                 event3: 'Дозвілля',
@@ -675,7 +691,7 @@ const translations = {
                 note: 'Входим в ритм ☕'
             },
             day3: {
-                title: 'Середа, 11 лютого',
+                title: 'Середа',
                 event1: 'Сніданок',
                 event2: 'Ранкове зібрання',
                 event3: 'Дозвілля',
@@ -687,7 +703,7 @@ const translations = {
                 note: 'День відпочинку ⛷'
             },
             day4: {
-                title: 'Четвер, 12 лютого',
+                title: 'Четвер',
                 event1: 'Сніданок',
                 event2: 'Ранкове зібрання, підсумки',
                 event3: 'Збір речей',
@@ -701,10 +717,10 @@ const translations = {
             title: 'Спікери',
             subtitle: 'З нами будуть досвідчені служителі.',
             speaker1: {
-                name: 'Віталій Єременко',
-                role: 'Пастор та проповідник',
-                bio: 'Віталій має досвід пасторського служіння та буде доступний для духовної підтримки.',
-                topic1: 'Духовна підтримка'
+                name: 'Спікер 2027',
+                role: 'Пастор та наставник',
+                bio: 'Головний спікер табору 2027 узгоджується. Незабаром ми оголосимо ім\'я та тему виступу.',
+                topic1: 'Духовне наставництво'
             },
             speaker2: {
                 name: 'Давид Акопян',
@@ -719,22 +735,22 @@ const translations = {
                 topic: 'Я і церква'
             },
             additional: {
-                title: 'Додаткові тренінги'
+                title: 'Додаткові тренінги 2027'
             },
             trainer1: {
-                topic: '💰 Фінанси',
-                name: 'Руслан Акопян',
+                topic: '💡 Тема узгоджується',
+                name: 'Спікер 2027',
                 tag: '👨 братам'
             },
             trainer2: {
-                topic: '👩‍👧 Роль жінки в сім\'ї',
-                name: 'Алла Акопян',
+                topic: '🌸 Тема для сестер',
+                name: 'Оголосимо незабаром',
                 tag: '👩 сестрам'
             },
             trainer3: {
-                topic: '💑 Жінка-помічниця',
-                name: 'Егіне Акопян',
-                tag: '👩 сестрам'
+                topic: '💑 Семінар для пар',
+                name: 'Оголосимо незабаром',
+                tag: '👫 сім\'ям'
             }
         },
         gallery: {
@@ -769,7 +785,7 @@ const translations = {
             },
             q5: {
                 question: 'Скільки коштує участь?',
-                answer: 'Орієнтовно <strong>450€ на сімʼю</strong> (проживання, харчування, програма, підйомники).'
+                answer: 'Орієнтовно <strong>400–500€ на сімʼю</strong> (проживання, харчування, програма, підйомники. Точну ціну 2027 року буде оголошено пізніше).'
             },
             q6: {
                 question: 'Які розваги будуть у таборі?',
@@ -779,8 +795,9 @@ const translations = {
             askButton: 'Написати'
         },
         register: {
-            title: 'Готові?',
-            subtitle: 'Місць обмаль — до 30 пар. Заповніть форму, і ми зв\'яжемося з вами.',
+            badge: '🏔️ Сезон 2027 • Попередня реєстрація',
+            title: 'Забронюйте місце на 2027 рік',
+            subtitle: 'Залиште контакти вашої сім\'ї, щоб першими дізнатися точні дати, вартість та підтвердити участь.',
             form: {
                 family: 'Прізвище сім\'ї *',
                 husband: 'Ім\'я чоловіка',
@@ -800,29 +817,29 @@ const translations = {
                 comments: 'Коментарі або запитання',
                 commentsPlaceholder: 'Додаткова інформація, особливі потреби, запитання...'
             },
-            submit: 'Відправити заявку',
-            note: 'Реєстрація — вносить вас у список і за вами буде заброньовано місце.',
-            deadline: 'Реєстрація відкрита до 11 січня 2026',
+            submit: 'Залишити попередню заявку на 2027',
+            note: 'Попередня реєстрація — резервує за вами місце у черзі на сезон 2027.',
+            deadline: 'Попередній набір 2027 відкрито',
             success: {
-                title: 'Дякуємо за реєстрацію!',
-                message: 'Ми зв\'яжемося з вами найближчим часом.',
+                title: 'Дякуємо за попередній запис!',
+                message: 'Ми зв\'яжемося з вами, як тільки будуть затверджені дати та умови на 2027 рік.',
                 joinGroup: 'Приєднатися'
             },
             closed: {
                 title: 'Реєстрацію закрито',
-                message: 'Реєстрація на табір завершилась 11 січня 2026.'
+                message: 'Реєстрацію на табір тимчасово призупинено.'
             }
         },
         countdown: {
-            title: '⏰ До закінчення реєстрації',
-            label: 'До закінчення реєстрації:',
+            title: '🏔️ Сезон 2027',
+            label: 'До табору 2027:',
             days: 'днів',
             hours: 'годин',
             minutes: 'хвилин',
             seconds: 'секунд'
         },
         footer: {
-            copyright: '© 2026 Зимовий Табір для молодих сімей',
+            copyright: '© 2027 Зимовий Табір для молодих сімей',
             location: 'Willingen, Німеччина',
             contact: 'Питання?',
             credit: 'Зроблено'
@@ -834,7 +851,7 @@ const translations = {
             },
             calendar: {
                 title: '📅 Додати в календар',
-                text: 'Зимовий табір: 9–12 лютого 2026',
+                text: 'Зимовий табір 2027',
                 add: 'Додати',
                 cancel: 'Скасувати'
             },
@@ -853,7 +870,7 @@ const translations = {
     },
     ru: {
         page: {
-            title: 'Зимний Лагерь в Горах | 4 дня для молодых семей'
+            title: 'Зимний Лагерь в Горах 2027 | 4 дня для молодых семей'
         },
         nav: {
             langLabel: 'Изменить язык'
@@ -862,7 +879,7 @@ const translations = {
             location: 'Willingen, Германия',
             title: 'Зимний лагерь<br><em>для молодых семей</em>',
             subtitle: 'Христианский лагерь для молодых пар — лыжи, спорт, тренинги и духовный рост вместе.',
-            dates: '9–12 февраля',
+            dates: 'Февраль 2027',
             couples: 'до 30 семей'
         },
         about: {
@@ -899,7 +916,7 @@ const translations = {
                 day4: 'День 4'
             },
             day1: {
-                title: 'Понедельник, 9 февраля',
+                title: 'Понедельник',
                 event1: 'Заезд и заселение',
                 event2: 'Совместный ужин',
                 event3: 'Программа лагеря, беседа, раскрытие темы',
@@ -907,7 +924,7 @@ const translations = {
                 note: 'Заезд 👋'
             },
             day2: {
-                title: 'Вторник, 10 февраля',
+                title: 'Вторник',
                 event1: 'Завтрак',
                 event2: 'Утреннее собрание',
                 event3: 'Досуг',
@@ -919,7 +936,7 @@ const translations = {
                 note: 'Входим в ритм ☕'
             },
             day3: {
-                title: 'Среда, 11 февраля',
+                title: 'Среда',
                 event1: 'Завтрак',
                 event2: 'Утреннее собрание',
                 event3: 'Досуг',
@@ -931,7 +948,7 @@ const translations = {
                 note: 'День отдыха ⛷'
             },
             day4: {
-                title: 'Четверг, 12 февраля',
+                title: 'Четверг',
                 event1: 'Завтрак',
                 event2: 'Утреннее собрание, итоги',
                 event3: 'Сбор вещей',
@@ -945,10 +962,10 @@ const translations = {
             title: 'Спикеры',
             subtitle: 'С нами будут опытные служители.',
             speaker1: {
-                name: 'Виталий Еременко',
-                role: 'Пастор и проповедник',
-                bio: 'Виталий имеет опыт пасторского служения и будет доступен для духовной поддержки.',
-                topic1: 'Духовная поддержка'
+                name: 'Спикер 2027',
+                role: 'Пастор и наставник',
+                bio: 'Главный спикер лагеря 2027 согласовывается. В скором времени мы объявим имя и тему выступления.',
+                topic1: 'Духовное наставничество'
             },
             speaker2: {
                 name: 'Давид Акопян',
@@ -963,22 +980,22 @@ const translations = {
                 topic: 'Я и церковь'
             },
             additional: {
-                title: 'Дополнительные тренинги'
+                title: 'Дополнительные тренинги 2027'
             },
             trainer1: {
-                topic: '💰 Финансы',
-                name: 'Руслан Акопян',
+                topic: '💡 Тема согласовывается',
+                name: 'Спикер 2027',
                 tag: '👨 братьям'
             },
             trainer2: {
-                topic: '👩‍👧 Роль женщины в семье',
-                name: 'Алла Акопян',
+                topic: '🌸 Тема для сестёр',
+                name: 'Объявим вскоре',
                 tag: '👩 сёстрам'
             },
             trainer3: {
-                topic: '💑 Женщина-помощница',
-                name: 'Эгине Акопян',
-                tag: '👩 сёстрам'
+                topic: '💑 Семинар для пар',
+                name: 'Объявим вскоре',
+                tag: '👫 семьям'
             }
         },
         gallery: {
@@ -1013,7 +1030,7 @@ const translations = {
             },
             q5: {
                 question: 'Сколько стоит участие?',
-                answer: 'Ориентировочно <strong>450€ на семью</strong> (проживание, питание, программа, подъёмники).'
+                answer: 'Ориентировочно <strong>400–500€ на семью</strong> (проживание, питание, программа, подъёмники. Точная цена 2027 года будет объявлена позже).'
             },
             q6: {
                 question: 'Какие развлечения будут в лагере?',
@@ -1023,8 +1040,9 @@ const translations = {
             askButton: 'Написать'
         },
         register: {
-            title: 'Готовы?',
-            subtitle: 'Мест мало — до 30 пар. Заполните форму, и мы свяжемся с вами.',
+            badge: '🏔️ Сезон 2027 • Предварительная регистрация',
+            title: 'Забронируйте место на 2027 год',
+            subtitle: 'Оставьте контакты вашей семьи, чтобы первыми узнать точные даты, стоимость и подтвердить участие.',
             form: {
                 family: 'Фамилия семьи *',
                 husband: 'Имя мужа',
@@ -1044,29 +1062,29 @@ const translations = {
                 comments: 'Комментарии или вопросы',
                 commentsPlaceholder: 'Дополнительная информация, особые потребности, вопросы...'
             },
-            submit: 'Отправить заявку',
-            note: 'Регистрация — вносит вас в список и за вами будет забронировано место.',
-            deadline: 'Регистрация открыта до 11 января 2026',
+            submit: 'Оставить предварительную заявку на 2027',
+            note: 'Предварительная регистрация — бронирует за вами место в очереди на сезон 2027.',
+            deadline: 'Предварительный набор 2027 открыт',
             success: {
-                title: 'Спасибо за регистрацию!',
-                message: 'Мы свяжемся с вами в ближайшее время.',
+                title: 'Спасибо за предварительную запись!',
+                message: 'Мы свяжемся с вами, как только будут утверждены даты и условия на 2027 год.',
                 joinGroup: 'Присоединиться'
             },
             closed: {
                 title: 'Регистрация закрыта',
-                message: 'Регистрация на лагерь завершилась 11 января 2026.'
+                message: 'Регистрация на лагерь временно приостановлена.'
             }
         },
         countdown: {
-            title: '⏰ До окончания регистрации',
-            label: 'До окончания регистрации:',
+            title: '🏔️ Сезон 2027',
+            label: 'До лагеря 2027:',
             days: 'дней',
             hours: 'часов',
             minutes: 'минут',
             seconds: 'секунд'
         },
         footer: {
-            copyright: '© 2026 Зимний лагерь для молодых семей',
+            copyright: '© 2027 Зимний лагерь для молодых семей',
             location: 'Willingen, Германия',
             contact: 'Вопросы?',
             credit: 'Сделано'
@@ -1078,7 +1096,7 @@ const translations = {
             },
             calendar: {
                 title: '📅 Добавить в календарь',
-                text: 'Зимний лагерь: 9–12 февраля 2026',
+                text: 'Зимний лагерь 2027',
                 add: 'Добавить',
                 cancel: 'Отмена'
             },
@@ -1397,8 +1415,8 @@ function initRegistrationForm() {
 
     if (!form || !addChildBtn || !childrenContainer) return;
 
-    // Check registration deadline
-    const REGISTRATION_DEADLINE = new Date('2026-01-11T23:59:59');
+    // Check registration deadline (Season 2027)
+    const REGISTRATION_DEADLINE = new Date('2027-01-15T23:59:59');
     const now = new Date();
 
     if (now > REGISTRATION_DEADLINE) {
@@ -1411,7 +1429,7 @@ function initRegistrationForm() {
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
                 <h3 data-i18n="register.closed.title">Реєстрацію закрито</h3>
-                <p data-i18n="register.closed.message">Реєстрація на табір завершилась 20 січня 2026.</p>
+                <p data-i18n="register.closed.message">Реєстрація на табір 2027 завершилась.</p>
             </div>
         `;
         // Apply translations to the new content
@@ -1642,7 +1660,7 @@ function initRegistrationForm() {
     }
 
     function formatTelegramMessage(data) {
-        let message = '🎿 <b>Нова заявка на табір!</b>\n';
+        let message = '🎿 <b>Новий попередній запис на табір 2027!</b>\n';
         message += '━━━━━━━━━━━━━━━━━━━━\n';
 
         // Прізвище сім'ї
