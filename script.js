@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initStickyCta();
     initParallax();
     initGalleryVideos();
+    initGalleryFilters();
     initLanguageToggle();
     initLightbox();
     initRegistrationForm();
@@ -616,6 +617,33 @@ function initGalleryVideos() {
     }
 }
 
+/**
+ * GALLERY FILTERS - Filter by all / video / photo
+ */
+function initGalleryFilters() {
+    const tabBtns = document.querySelectorAll('.gallery-tab-btn');
+    const items = document.querySelectorAll('.gallery-grid .gallery-item');
+    if (!tabBtns.length || !items.length) return;
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter') || 'all';
+
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            items.forEach(item => {
+                const itemType = item.getAttribute('data-type') || (item.classList.contains('gallery-item-video') ? 'video' : 'photo');
+                if (filter === 'all' || itemType === filter) {
+                    item.classList.remove('is-hidden');
+                } else {
+                    item.classList.add('is-hidden');
+                }
+            });
+        });
+    });
+}
+
 
 // ==========================================
 // LANGUAGE TOGGLE - UA/RU
@@ -761,8 +789,12 @@ const translations = {
             }
         },
         gallery: {
+            badge: 'Атмосфера табору',
             title: 'Як це виглядає',
             subtitle: 'Фото та відео що вас очікує.',
+            allTab: 'Всі матеріали',
+            videoTab: '🎬 Відео ролики',
+            photoTab: '📸 Фотографії',
             showMore: 'Більше відео',
             showLess: 'Менше відео'
         },
@@ -1013,8 +1045,12 @@ const translations = {
             }
         },
         gallery: {
+            badge: 'Атмосфера лагеря',
             title: 'Как это выглядит',
             subtitle: 'Фото и видео, что вас ждёт.',
+            allTab: 'Все материалы',
+            videoTab: '🎬 Видео ролики',
+            photoTab: '📸 Фотографии',
             showMore: 'Больше видео',
             showLess: 'Меньше видео'
         },

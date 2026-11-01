@@ -56,9 +56,7 @@
                 </svg>
                 <span data-i18n="hero.location">Willingen, Німеччина</span>
             </button>
-            <h1 class="hero-title gradient-text" data-i18n="hero.title" data-i18n-html="true">Зимовий табір<br><em>для
-                    молодих
-                    сімей</em></h1>
+            <h1 class="hero-title" data-i18n="hero.title" data-i18n-html="true">Зимовий табір<br><em>для молодих сімей</em></h1>
             <p class="hero-subtitle" data-i18n="hero.subtitle">Християнський табір для молодих пар — лижі, спорт,
                 тренінги та духовне зростання разом.</p>
             <div class="hero-meta">
@@ -527,12 +525,26 @@
     <section class="section gallery" id="gallery">
         <div class="container">
             <div class="section-header reveal">
+                <div class="gallery-badge">
+                    <span class="badge-dot">🎬</span>
+                    <span data-i18n="gallery.badge">Атмосфера табору</span>
+                </div>
                 <h2 data-i18n="gallery.title">Як це виглядає</h2>
-                <p data-i18n="gallery.subtitle">Фото та відео що вас очікує.</p>
+                <p data-i18n="gallery.subtitle">Фото та відео з атмосфери табору.</p>
             </div>
-            <!-- ... gallery grid ... -->
+
+            <!-- Gallery Filter Tabs -->
+            <div class="gallery-tabs-wrap reveal">
+                <div class="gallery-tabs">
+                    <button class="gallery-tab-btn active" data-filter="all" data-i18n="gallery.allTab">Всі матеріали</button>
+                    <button class="gallery-tab-btn" data-filter="video" data-i18n="gallery.videoTab">🎬 Відео ролики</button>
+                    <button class="gallery-tab-btn" data-filter="photo" data-i18n="gallery.photoTab">📸 Фотографії</button>
+                </div>
+            </div>
+
             <div class="gallery-grid reveal">
-                <div class="gallery-item gallery-item-video">
+                <div class="gallery-item gallery-item-video" data-type="video">
+                    <span class="gallery-item-badge">🎬 Відео</span>
                     <video class="gallery-video" poster="media/gallery-5.jpg" preload="auto" playsinline>
                         <source src="media/bridge.mp4" type="video/mp4">
                     </video>
@@ -542,7 +554,8 @@
                         </svg>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-video">
+                <div class="gallery-item gallery-item-video" data-type="video">
+                    <span class="gallery-item-badge">🎬 Відео</span>
                     <video class="gallery-video" poster="media/ski-poster.jpg" preload="auto" playsinline>
                         <source src="media/ski.mp4" type="video/mp4">
                     </video>
@@ -552,7 +565,8 @@
                         </svg>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-video">
+                <div class="gallery-item gallery-item-video" data-type="video">
+                    <span class="gallery-item-badge">🎬 Відео</span>
                     <video class="gallery-video" poster="media/video3-poster.jpg" preload="auto" playsinline>
                         <source src="media/video3.mp4" type="video/mp4">
                     </video>
@@ -562,7 +576,8 @@
                         </svg>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-video">
+                <div class="gallery-item gallery-item-video" data-type="video">
+                    <span class="gallery-item-badge">🎬 Відео</span>
                     <video class="gallery-video" poster="media/video4-poster.jpg" preload="auto" playsinline>
                         <source src="media/video4.mp4" type="video/mp4">
                     </video>
@@ -572,7 +587,8 @@
                         </svg>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-video">
+                <div class="gallery-item gallery-item-video" data-type="video">
+                    <span class="gallery-item-badge">🎬 Відео</span>
                     <video class="gallery-video" poster="media/video5-poster.jpg" preload="auto" playsinline>
                         <source src="media/video5.mp4" type="video/mp4">
                     </video>
@@ -582,16 +598,20 @@
                         </svg>
                     </div>
                 </div>
-                <div class="gallery-item">
+                <div class="gallery-item gallery-item-photo" data-type="photo">
+                    <span class="gallery-item-badge">📸 Локація</span>
                     <img src="media/gallery-map-opt.webp" alt="Карта" loading="lazy">
                 </div>
-                <div class="gallery-item">
+                <div class="gallery-item gallery-item-photo" data-type="photo">
+                    <span class="gallery-item-badge">📸 Гори</span>
                     <img src="media/gallery-1.jpeg" alt="Табір в горах" loading="lazy">
                 </div>
-                <div class="gallery-item">
+                <div class="gallery-item gallery-item-photo" data-type="photo">
+                    <span class="gallery-item-badge">📸 Спогади</span>
                     <img src="media/gallery-3.jpeg" alt="Спогади табору" loading="lazy">
                 </div>
-                <div class="gallery-item">
+                <div class="gallery-item gallery-item-photo" data-type="photo">
+                    <span class="gallery-item-badge">📸 Сім'ї</span>
                     <img src="media/gallery-new-optimized.webp" alt="Галерея" loading="lazy">
                 </div>
             </div>
