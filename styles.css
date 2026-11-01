@@ -1443,36 +1443,37 @@ button.meta-item {
 .flip-hint-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: #7DD3FC;
-    background: rgba(56, 189, 248, 0.10);
-    border: 1px solid rgba(56, 189, 248, 0.24);
-    border-radius: 20px;
-    padding: 2px 8px;
+    gap: 3px;
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: rgba(224, 242, 254, 0.85);
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 9999px;
+    padding: 2px 7px;
     transition: all 0.2s ease;
+    margin-top: 1px;
 }
 
 @media (min-width: 640px) {
     .flip-card-front h3 {
-        margin: 0 0 12px 0;
+        margin: 0 0 8px 0;
     }
     .flip-hint-pill {
-        padding: 4px 12px;
-        font-size: 0.74rem;
-        gap: 6px;
+        padding: 3px 9px;
+        font-size: 0.68rem;
+        gap: 4px;
     }
 }
 
 .flip-card:hover .flip-hint-pill {
-    background: rgba(56, 189, 248, 0.20);
+    background: rgba(56, 189, 248, 0.18);
     border-color: rgba(56, 189, 248, 0.4);
     color: #FFFFFF;
 }
 
 .hint-icon {
-    font-size: 0.85rem;
+    font-size: 0.72rem;
     transition: transform 0.3s ease;
 }
 
@@ -2232,41 +2233,38 @@ button.meta-item {
 .gallery-tabs-wrap {
     display: flex;
     justify-content: center;
-    margin: 8px 0 28px 0;
+    margin: 6px 0 24px 0;
     width: 100%;
 }
 
 .gallery-tabs {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px;
-    background: rgba(8, 12, 22, 0.7);
-    border: 1px solid rgba(125, 211, 252, 0.22);
+    gap: 4px;
+    padding: 4px;
+    background: rgba(10, 16, 30, 0.65);
+    border: 1px solid rgba(125, 211, 252, 0.2);
     border-radius: 9999px;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .gallery-tab-btn {
     border: none;
     background: transparent;
-    color: rgba(226, 232, 240, 0.75);
-    padding: 8px 18px;
+    color: rgba(226, 232, 240, 0.7);
+    padding: 7px 22px;
     border-radius: 9999px;
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s ease;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     touch-action: manipulation;
 }
 
@@ -2276,12 +2274,12 @@ button.meta-item {
 }
 
 .gallery-tab-btn.active {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(45, 212, 191, 0.25));
-    border: 1px solid rgba(125, 211, 252, 0.45);
-    color: #f0fdfa;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    border: none;
+    color: #ffffff;
     font-weight: 600;
-    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    text-shadow: 0 0 10px rgba(125, 211, 252, 0.4);
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    text-shadow: none;
 }
 
 .gallery-item.is-hidden {
@@ -2546,23 +2544,94 @@ button.meta-item {
     min-width: 100px;
 }
 
-/* FAQ Ask Question Section */
+/* FAQ Ask Question Card 2027 */
+.faq-ask-card,
 .faq-ask-question {
+    position: relative;
     text-align: center;
-    margin-top: var(--space-lg);
-    padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(14, 165, 233, 0.06) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    margin-top: var(--space-xl);
+    padding: 32px 20px;
+    background: linear-gradient(155deg, rgba(14, 25, 48, 0.78) 0%, rgba(8, 14, 28, 0.92) 100%);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
+.faq-ask-card::before,
+.faq-ask-question::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #2dd4bf, transparent);
+    border-radius: 2px;
+}
+
+.faq-ask-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 14px;
+}
+
+.faq-ask-title {
+    font-family: var(--font-body), sans-serif;
+    font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.faq-ask-text,
 .faq-ask-question p {
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: var(--space-md);
-    font-size: 1.05rem;
+    color: rgba(226, 232, 240, 0.85);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto 22px auto;
+}
+
+.btn-ask-question {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+}
+
+.btn-ask-question:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(14, 165, 233, 0.55), 0 0 20px rgba(56, 189, 248, 0.3);
+    border-color: rgba(125, 211, 252, 0.6);
 }
 
 /* Question Modal */
