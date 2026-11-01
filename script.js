@@ -339,6 +339,11 @@ function initTabs() {
             // Add active to clicked
             button.classList.add('active');
             tabPanels[index].classList.add('active');
+
+            const details = tabPanels[index].querySelector('.day-details');
+            if (details) {
+                details.classList.add('visible', 'in-view');
+            }
         });
     });
 }
@@ -372,7 +377,6 @@ function initAccordion() {
  * Supports: .timeline li, .accordion-item, .gallery-item, .feature-card
  */
 const REVEAL_SELECTORS = [
-    '.timeline li',
     '.accordion-item',
     '.gallery-item',
     '.feature-card'

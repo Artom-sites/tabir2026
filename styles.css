@@ -1759,6 +1759,7 @@ button.meta-item {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.04);
     transition: all 0.25s ease;
+    transform: none !important;
 }
 
 .timeline li::before {
@@ -1778,8 +1779,8 @@ button.meta-item {
 
 .timeline li:hover {
     background: rgba(56, 189, 248, 0.08);
-    border-color: rgba(56, 189, 248, 0.22);
-    transform: translateX(4px);
+    border-color: rgba(56, 189, 248, 0.28);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .time {
