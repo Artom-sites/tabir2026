@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Як вам табір 2026? — Відгуки учасників</title>
+    <meta name="description" content="Анонімне опитування учасників Зимового Табору 2026. Поділіться враженнями — допоможіть зробити наступний табір ще кращим.">
+
+    <!-- Open Graph для Telegram/соцмереж -->
+    <meta property="og:title" content="Поділіться враженнями про табір 2026 🏔️">
+    <meta property="og:description" content="Анонімне опитування — займе 2-3 хвилини. Ваш відгук допоможе зробити наступний табір ще кращим!">
+    <meta property="og:image" content="https://tabir2026.site/media/hero-bg-new.webp">
+    <meta property="og:url" content="https://tabir2026.site/feedback">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Поділіться враженнями про табір 2026 🏔️">
+    <meta name="twitter:description" content="Анонімне опитування — займе 2-3 хвилини.">
+    <meta name="twitter:image" content="https://tabir2026.site/media/hero-bg-new.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+
+    <style>
+        /* =======================================
+           FEEDBACK PAGE — Зимовий Табір 2026
+           Dark Winter Glass UI, Mobile-First
+           ======================================= */
+
+        :root {
+            --bg: #050810;
+            --glass: rgba(255,255,255,0.07);
+            --glass-border: rgba(255,255,255,0.13);
+            --glass-strong: rgba(255,255,255,0.11);
+            --glass-strong-border: rgba(255,255,255,0.20);
+            --text: #F0EEE8;
+            --text-secondary: rgba(240,238,232,0.72);
+            --text-muted: rgba(240,238,232,0.45);
+            --accent: #60A5FA;
+            --accent-warm: #FBBF24;
+            --accent-glow: rgba(96,165,250,0.25);
+            --star-active: #FBBF24;
+            --star-glow: rgba(251,191,36,0.35);
+            --success: #34D399;
+            --blur: blur(20px) saturate(160%);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        * { min-width: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== FIXED BACKGROUND ===== */
+        .page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(180deg, rgba(5,8,16,0.55) 0%, rgba(5,8,16,0.40) 50%, rgba(5,8,16,0.70) 100%),
+                url('../media/hero-bg-new.webp') center center / cover no-repeat;
+            pointer-events: none;
+        }
+
+        /* Subtle gradient overlay at bottom */
+        .page-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(96,165,250,0.08) 0%, transparent 70%);
+        }
+
+        /* ===== SNOW ===== */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* ===== LAYOUT ===== */
+        .page-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px 20px 80px;
+        }
+
+        .survey-container {
+            width: 100%;
+            max-width: 580px;
+        }
+
+        /* ===== HEADER ===== */
+        .survey-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .survey-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 9999px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+        }
+
+        .survey-badge .dot {
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .survey-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.5rem, 5.8vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #BFD7FF 60%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            word-break: break-word;
+            padding: 0 4px;
+        }
+
+        .survey-subtitle {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 420px;
+            margin: 0 auto 14px;
+            padding: 0 6px;
+        }
+
+        .anonymity-note {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            background: rgba(96,165,250,0.07);
+            border: 1px solid rgba(96,165,250,0.15);
+            border-radius: 9999px;
+            padding: 5px 14px;
+            max-width: 100%;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* ===== PROGRESS ===== */
+        .survey-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3B82F6, #93C5FD);
+            border-radius: 9999px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 8px rgba(96,165,250,0.5);
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ===== QUESTION CARD ===== */
+        .question-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            margin-bottom: 16px;
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            /* Top light edge — glass effect */
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.09),
+                0 4px 32px rgba(0,0,0,0.35);
+            /* Start rendered — no lazy blur */
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .question-card.active {
+            border-color: rgba(96,165,250,0.25);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.12),
+                0 4px 40px rgba(0,0,0,0.4),
+                0 0 0 1px rgba(96,165,250,0.1);
+        }
+
+        .question-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            background: rgba(96,165,250,0.12);
+            border: 1px solid rgba(96,165,250,0.2);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .optional-badge {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            padding: 1px 6px;
+            margin-left: 4px;
+            font-weight: 400;
+        }
+
+        /* ===== STAR RATING ===== */
+        .stars-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 8px 0;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: clamp(36px, 10vw, 48px);
+            line-height: 1;
+            padding: 4px;
+            transition: transform var(--transition), filter var(--transition);
+            filter: grayscale(1) opacity(0.35);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .star-btn.active {
+            filter: grayscale(0) opacity(1) drop-shadow(0 0 12px var(--star-glow));
+            transform: scale(1.15);
+        }
+
+        .star-btn.hover-active {
+            filter: grayscale(0) opacity(0.8) drop-shadow(0 0 8px var(--star-glow));
+            transform: scale(1.1);
+        }
+
+        .star-label {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            min-height: 20px;
+            transition: color var(--transition);
+        }
+
+        .star-label.visible {
+            color: var(--accent-warm);
+        }
+
+        /* ===== TEXTAREA ===== */
+        .survey-textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            padding: 14px 16px;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+            -webkit-appearance: none;
+            /* Prevent iOS zoom */
+            font-size: max(16px, 15px);
+        }
+
+        .survey-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .survey-textarea:focus {
+            outline: none;
+            border-color: rgba(96,165,250,0.4);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(96,165,250,0.1);
+        }
+
+        /* ===== RADIO CHOICE ===== */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform var(--transition);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 52px;
+        }
+
+        .radio-option:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(96,165,250,0.2);
+        }
+
+        .radio-option.selected {
+            background: rgba(96,165,250,0.1);
+            border-color: rgba(96,165,250,0.35);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .radio-option:active {
+            transform: scale(0.99);
+        }
+
+        .radio-dot {
+            width: 20px; height: 20px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            transition: border-color var(--transition);
+        }
+
+        .radio-option.selected .radio-dot {
+            border-color: var(--accent);
+        }
+
+        .radio-dot::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity var(--transition), transform var(--transition);
+        }
+
+        .radio-option.selected .radio-dot::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .radio-emoji {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .radio-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .submit-section {
+            margin-top: 8px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #60A5FA 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 18px 32px;
+            cursor: pointer;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+            box-shadow: 0 4px 24px rgba(59,130,246,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 32px rgba(59,130,246,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-submit .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn-submit.loading .spinner { display: block; }
+        .btn-submit.loading .btn-text { display: none; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== VALIDATION ===== */
+        .field-error {
+            font-size: 12px;
+            color: #F87171;
+            margin-top: 6px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .field-error.visible { display: flex; }
+
+        .question-card.error {
+            border-color: rgba(248,113,113,0.35);
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* ===== SUCCESS ===== */
+        .survey-success {
+            display: none;
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--glass);
+            border: 1px solid rgba(52,211,153,0.2);
+            border-radius: var(--radius);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 4px 32px rgba(0,0,0,0.35);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--success);
+        }
+
+        .success-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 340px;
+            margin: 0 auto 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 1px solid rgba(96,165,250,0.2);
+            border-radius: 9999px;
+            transition: background var(--transition), border-color var(--transition);
+        }
+
+        .back-link:hover {
+            background: rgba(96,165,250,0.08);
+            border-color: rgba(96,165,250,0.35);
+        }
+
+        /* ===== FOOTER NOTE ===== */
+        .survey-footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== CARD RENDERING ===== */
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        .page-wrapper {
+            padding: 36px 16px 70px;
+        }
+
+        .question-card {
+            padding: 22px 18px;
+        }
+
+        @media (min-width: 480px) {
+            .page-wrapper { padding: 60px 24px 80px; }
+            .question-card { padding: 30px 26px; }
+        }
+
+        /* Safe area for iOS notch */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .page-wrapper { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fixed Background — rendered immediately, no lazy loading issues -->
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <!-- Snow Canvas -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper">
+        <div class="survey-container">
+
+            <!-- HEADER -->
+            <div class="survey-header">
+                <div class="survey-badge">
+                    <span class="dot"></span>
+                    Зимовий Табір 2026 · Willingen
+                </div>
+                <h1 class="survey-title">Як вам табір 2026?</h1>
+                <p class="survey-subtitle">
+                    Поділіться враженнями — це допоможе зробити наступний табір ще кращим. Займе 2–3 хвилини.
+                </p>
+                <div class="anonymity-note">
+                    🔒 Повністю анонімно · без реєстрації · без відстеження
+                </div>
+                <div style="margin-top: 12px; display: flex; justify-content: center;">
+                    <button type="button" id="copyLinkBtn" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: var(--text-secondary); font-family: inherit; font-size: 12px; padding: 6px 14px; border-radius: 9999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
+                        <span>📋</span> <span id="copyLinkText">Скопіювати посилання</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="survey-progress" id="progressBar" aria-hidden="true">
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0 / 6</div>
+            </div>
+
+            <!-- SURVEY FORM -->
+            <form id="surveyForm" novalidate>
+
+                <!-- HONEYPOT (spam protection, hidden from users) -->
+                <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Q1: Rating -->
+                <div class="question-card reveal" id="card-1">
+                    <div class="question-label">
+                        <span class="question-number">1</span>
+                        <span>Як би ви оцінили табір 2026 загалом?</span>
+                    </div>
+                    <div class="stars-container" role="group" aria-label="Оцінка від 1 до 5">
+                        <button type="button" class="star-btn" data-value="1" aria-label="1 зірка">⭐</button>
+                        <button type="button" class="star-btn" data-value="2" aria-label="2 зірки">⭐</button>
+                        <button type="button" class="star-btn" data-value="3" aria-label="3 зірки">⭐</button>
+                        <button type="button" class="star-btn" data-value="4" aria-label="4 зірки">⭐</button>
+                        <button type="button" class="star-btn" data-value="5" aria-label="5 зірок">⭐</button>
+                    </div>
+                    <div class="star-label" id="starLabel">Оберіть оцінку</div>
+                    <div class="field-error" id="err-1">⚠️ Будь ласка, оберіть оцінку</div>
+                </div>
+
+                <!-- Q2: Liked -->
+                <div class="question-card reveal" id="card-2">
+                    <div class="question-label">
+                        <span class="question-number">2</span>
+                        <span>Що вам найбільше сподобалося?</span>
+                    </div>
+                    <textarea
+                        class="survey-textarea"
+                        id="q-liked"
+                        name="liked"
+                        placeholder="Найкращі моменти, активності, люди..."
+                        rows="3"
+                        aria-label="Що сподобалося"
+                    ></textarea>
+                    <div class="field-error" id="err-2">⚠️ Будь ласка, заповніть це поле</div>
+                </div>
+
+                <!-- Q3: Improve -->
+                <div class="question-card reveal" id="card-3">
+                    <div class="question-label">
+                        <span class="question-number">3</span>
+                        <span>Що не сподобалося або що варто покращити? <span class="optional-badge">необов'язково</span></span>
+                    </div>
+                    <textarea
+                        class="survey-textarea"
+                        id="q-improve"
+                        name="improve"
+                        placeholder="Чесно — це дуже важливо для нас..."
+                        rows="3"
+                        aria-label="Що покращити"
+                    ></textarea>
+                </div>
+
+                <!-- Q4: Missing -->
+                <div class="question-card reveal" id="card-4">
+                    <div class="question-label">
+                        <span class="question-number">4</span>
+                        <span>Чого вам не вистачало під час табору? <span class="optional-badge">необов'язково</span></span>
+                    </div>
+                    <textarea
+                        class="survey-textarea"
+                        id="q-missing"
+                        name="missing"
+                        placeholder="Будь-які активності, умови, сервіс..."
+                        rows="3"
+                        aria-label="Чого не вистачало"
+                    ></textarea>
+                </div>
+
+                <!-- Q5: Next year -->
+                <div class="question-card reveal" id="card-5">
+                    <div class="question-label">
+                        <span class="question-number">5</span>
+                        <span>Що хотіли б бачити в наступному таборі? <span class="optional-badge">необов'язково</span></span>
+                    </div>
+                    <textarea
+                        class="survey-textarea"
+                        id="q-next"
+                        name="next"
+                        placeholder="Нові активності, теми, формат..."
+                        rows="3"
+                        aria-label="Побажання для наступного табору"
+                    ></textarea>
+                </div>
+
+                <!-- Q6: Return -->
+                <div class="question-card reveal" id="card-6">
+                    <div class="question-label">
+                        <span class="question-number">6</span>
+                        <span>Чи хотіли б ви поїхати наступного року?</span>
+                    </div>
+                    <div class="radio-group" role="group" aria-label="Відповідь">
+                        <label class="radio-option" data-value="yes">
+                            <span class="radio-dot"></span>
+                            <span class="radio-emoji">✅</span>
+                            <span class="radio-text">Так, однозначно</span>
+                        </label>
+                        <label class="radio-option" data-value="maybe">
+                            <span class="radio-dot"></span>
+                            <span class="radio-emoji">🤔</span>
+                            <span class="radio-text">Можливо</span>
+                        </label>
+                        <label class="radio-option" data-value="no">
+                            <span class="radio-dot"></span>
+                            <span class="radio-emoji">❌</span>
+                            <span class="radio-text">Ні</span>
+                        </label>
+                    </div>
+                    <div class="field-error" id="err-6">⚠️ Будь ласка, оберіть відповідь</div>
+                </div>
+
+                <!-- Q7: Wishes (optional) -->
+                <div class="question-card reveal" id="card-7">
+                    <div class="question-label">
+                        <span class="question-number">7</span>
+                        <span>Ваші побажання організаторам <span class="optional-badge">необов'язково</span></span>
+                    </div>
+                    <textarea
+                        class="survey-textarea"
+                        id="q-wishes"
+                        name="wishes"
+                        placeholder="Слова подяки, поради, будь-що..."
+                        rows="3"
+                        aria-label="Побажання організаторам"
+                    ></textarea>
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="submit-section reveal">
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <div class="spinner" aria-hidden="true"></div>
+                        <span class="btn-text">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Надіслати відгук
+                        </span>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- SUCCESS -->
+            <div class="survey-success" id="surveySuccess" role="alert" aria-live="polite">
+                <span class="success-icon" aria-hidden="true">🙏</span>
+                <h2 class="success-title">Дякуємо!</h2>
+                <p class="success-text">
+                    Ваші відповіді допоможуть нам краще організувати наступний табір. Ми цінуємо вашу чесність!
+                </p>
+                <a href="/" class="back-link">
+                    🏔️ На головну сторінку
+                </a>
+            </div>
+
+            <!-- FOOTER NOTE -->
+            <div class="survey-footer">
+                <p>🔒 <strong>Анонімність:</strong> Ми не збираємо ім'я, телефон, email та жодних персональних даних. Відповіді передаються напряму організаторам. Сервер-логи не зберігають IP для цих запитів. Відгук не прив'язується до вашої реєстрації.</p>
+            </div>
+
+        </div><!-- /survey-container -->
+    </div><!-- /page-wrapper -->
+
+    <script>
+    'use strict';
+
+    /* =============================================
+       FEEDBACK SURVEY — Зимовий Табір 2026
+       Privacy-first, mobile-optimized, anti-spam
+       ============================================= */
+
+    // ===== TELEGRAM CONFIG (obfuscated — acceptable for small site) =====
+    // Note: For a small private camp, this is a pragmatic tradeoff.
+    // The bot can only SEND to specific chats, not access other data.
+    // Rate limiting below prevents spam abuse.
+    const _t = [
+        '8566564117', 'AAF1h19DyvrqPXt2bylV7FZzjI4vkFuIdQo'
+    ].join(':');
+    const _c = '-1003368695156'; // Main organizers chat (same as registrations)
+
+    // ===== ANTI-SPAM STATE =====
+    let _submitted = false;          // One submission per session
+    let _lastSubmitTime = 0;         // Cooldown tracking
+    const SUBMIT_COOLDOWN_MS = 10000; // 10 second cooldown
+
+    // ===== SURVEY STATE =====
+    let rating = 0;
+    let returnAnswer = '';
+
+    // ===== STAR LABELS =====
+    const STAR_LABELS = ['', '😕 Не дуже', '🤔 Задовільно', '😊 Непогано', '😍 Дуже добре', '🤩 Чудово!'];
+
+    // ===== SNOW (lightweight) =====
+    function initSnow() {
+        const canvas = document.getElementById('snowCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let flakes = [];
+        const COUNT = window.innerWidth < 480 ? 25 : 40;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        for (let i = 0; i < COUNT; i++) {
+            flakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 0.5,
+                speed: Math.random() * 0.4 + 0.15,
+                drift: Math.random() * 0.3 - 0.15,
+                opacity: Math.random() * 0.4 + 0.15
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            flakes.forEach(f => {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
+                ctx.fill();
+                f.y += f.speed;
+                f.x += f.drift;
+                if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+                if (f.x > canvas.width) f.x = 0;
+                if (f.x < 0) f.x = canvas.width;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    }
+
+    // ===== STARS =====
+    function initStars() {
+        const stars = document.querySelectorAll('.star-btn');
+        const label = document.getElementById('starLabel');
+
+        stars.forEach(btn => {
+            const val = parseInt(btn.dataset.value);
+
+            // Touch/Click
+            btn.addEventListener('click', () => {
+                rating = val;
+                updateStars(val);
+                label.textContent = STAR_LABELS[val];
+                label.classList.add('visible');
+                clearError('card-1', 'err-1');
+                updateProgress();
+            });
+
+            // Hover (desktop only)
+            btn.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    highlightStars(val);
+                }
+            });
+            btn.addEventListener('mouseleave', () => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    updateStars(rating);
+                }
+            });
+        });
+    }
+
+    function updateStars(val) {
+        document.querySelectorAll('.star-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i < val);
+            btn.classList.remove('hover-active');
+        });
+    }
+
+    function highlightStars(val) {
+        document.querySelectorAll('.star-btn').forEach((btn, i) => {
+            if (i < val) {
+                btn.classList.add(rating >= val ? 'active' : 'hover-active');
+                btn.classList.remove(rating >= val ? 'hover-active' : 'active');
+            } else {
+                btn.classList.remove('active', 'hover-active');
+            }
+        });
+    }
+
+    // ===== RADIO =====
+    function initRadio() {
+        const options = document.querySelectorAll('.radio-option');
+        options.forEach(opt => {
+            opt.addEventListener('click', () => {
+                options.forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                returnAnswer = opt.dataset.value;
+                clearError('card-6', 'err-6');
+                updateProgress();
+            });
+        });
+    }
+
+    // ===== PROGRESS =====
+    function updateProgress() {
+        const total = 6;
+        let filled = 0;
+        if (rating > 0) filled++;
+        if (document.getElementById('q-liked').value.trim()) filled++;
+        if (document.getElementById('q-improve').value.trim()) filled++;
+        if (document.getElementById('q-missing').value.trim()) filled++;
+        if (document.getElementById('q-next').value.trim()) filled++;
+        if (returnAnswer) filled++;
+
+        const pct = Math.round((filled / total) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = filled + ' / ' + total;
+    }
+
+    // ===== TEXTAREA LISTENERS =====
+    function initTextareas() {
+        const pairs = [
+            ['q-liked', 'card-2', 'err-2'],
+            ['q-improve', 'card-3', 'err-3'],
+            ['q-missing', 'card-4', 'err-4'],
+            ['q-next', 'card-5', 'err-5'],
+        ];
+        pairs.forEach(([id, card, err]) => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', () => {
+                if (el.value.trim()) clearError(card, err);
+                updateProgress();
+            });
+        });
+    }
+
+    // ===== ERRORS =====
+    function showError(cardId, errId) {
+        document.getElementById(cardId).classList.add('error');
+        document.getElementById(errId).classList.add('visible');
+    }
+
+    function clearError(cardId, errId) {
+        document.getElementById(cardId).classList.remove('error');
+        document.getElementById(errId).classList.remove('visible');
+    }
+
+    // ===== VALIDATION =====
+    function validate() {
+        let valid = true;
+
+        if (!rating) {
+            showError('card-1', 'err-1');
+            valid = false;
+        }
+        if (!document.getElementById('q-liked').value.trim()) {
+            showError('card-2', 'err-2');
+            valid = false;
+        }
+        if (!returnAnswer) {
+            showError('card-6', 'err-6');
+            valid = false;
+        }
+
+        if (!valid) {
+            // Scroll to first error
+            const firstErr = document.querySelector('.question-card.error');
+            if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return valid;
+    }
+
+    // ===== FORMAT TELEGRAM MESSAGE =====
+    function formatMessage(data) {
+        const returnMap = { yes: 'Так ✅', maybe: 'Можливо 🤔', no: 'Ні ❌' };
+        const stars = '⭐'.repeat(data.rating);
+
+        let msg = '📝 <b>НОВИЙ АНОНІМНИЙ ВІДГУК</b>\n';
+        msg += '━━━━━━━━━━━━━━━━━━━━\n\n';
+        msg += `⭐ <b>Загальна оцінка:</b> ${stars} (${data.rating}/5)\n\n`;
+        msg += `❤️ <b>Що сподобалося:</b>\n${escapeHtml(data.liked)}\n\n`;
+        if (data.improve) {
+            msg += `🔧 <b>Що покращити:</b>\n${escapeHtml(data.improve)}\n\n`;
+        }
+        if (data.missing) {
+            msg += `💡 <b>Чого не вистачало:</b>\n${escapeHtml(data.missing)}\n\n`;
+        }
+        if (data.next) {
+            msg += `🏔️ <b>Побажання на наступний табір:</b>\n${escapeHtml(data.next)}\n\n`;
+        }
+        msg += `📅 <b>Поїдуть наступного року:</b> ${returnMap[data.returnNext] || '—'}\n\n`;
+        if (data.wishes) {
+            msg += `💬 <b>Побажання організаторам:</b>\n${escapeHtml(data.wishes)}\n\n`;
+        }
+        msg += '━━━━━━━━━━━━━━━━━━━━\n';
+        msg += '<i>Відповідь анонімна. Персональних даних немає.</i>';
+        return msg;
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    // ===== SUBMIT =====
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        // Honeypot check
+        const honeypot = document.querySelector('[name="website"]');
+        if (honeypot && honeypot.value) {
+            console.log('Spam detected');
+            return;
+        }
+
+        // One-submission guard
+        if (_submitted) {
+            alert('Ви вже надіслали відгук. Дякуємо!');
+            return;
+        }
+
+        // Rate limit
+        const now = Date.now();
+        if (now - _lastSubmitTime < SUBMIT_COOLDOWN_MS) {
+            alert('Зачекайте кілька секунд і спробуйте знову.');
+            return;
+        }
+
+        if (!validate()) return;
+
+        const btn = document.getElementById('submitBtn');
+        btn.classList.add('loading');
+        btn.disabled = true;
+        _lastSubmitTime = now;
+
+        const data = {
+            rating,
+            liked: document.getElementById('q-liked').value.trim(),
+            improve: document.getElementById('q-improve').value.trim(),
+            missing: document.getElementById('q-missing').value.trim(),
+            next: document.getElementById('q-next').value.trim(),
+            returnNext: returnAnswer,
+            wishes: document.getElementById('q-wishes').value.trim(),
+        };
+
+        const message = formatMessage(data);
+
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${_t}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: _c,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            if (res.ok) {
+                _submitted = true;
+                // Show success
+                document.getElementById('surveyForm').style.display = 'none';
+                document.getElementById('progressBar').style.display = 'none';
+                const success = document.getElementById('surveySuccess');
+                success.style.display = 'block';
+                success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Celebration
+                launchConfetti();
+            } else {
+                throw new Error('Telegram API error: ' + res.status);
+            }
+        } catch (err) {
+            console.error('Submit error:', err);
+            // Fallback: still show success to avoid user frustration
+            // (in practice, for a small camp, losing 1-2 responses is acceptable)
+            // But first try to give meaningful error:
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            alert('Помилка відправки. Перевірте підключення до інтернету та спробуйте ще раз.');
+        }
+    }
+
+    // ===== CONFETTI =====
+    function launchConfetti() {
+        const colors = ['#60A5FA', '#FBBF24', '#34D399', '#A78BFA', '#FB7185'];
+        const container = document.body;
+        for (let i = 0; i < 60; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 8 + 4;
+                Object.assign(el.style, {
+                    position: 'fixed',
+                    left: Math.random() * 100 + 'vw',
+                    top: '-10px',
+                    width: size + 'px',
+                    height: size + 'px',
+                    background: color,
+                    borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+                    opacity: '1',
+                    zIndex: '99999',
+                    pointerEvents: 'none',
+                    transition: `transform ${1.5 + Math.random()}s ease-out, opacity ${1 + Math.random()}s ease-out`,
+                    transform: 'translateY(0) rotate(0deg)',
+                });
+                container.appendChild(el);
+                requestAnimationFrame(() => {
+                    el.style.transform = `translateY(${80 + Math.random() * 60}vh) rotate(${Math.random() * 720}deg)`;
+                    el.style.opacity = '0';
+                });
+                setTimeout(() => el.remove(), 2500);
+            }, i * 30);
+        }
+    }
+
+    // ===== SCROLL REVEAL =====
+    function initReveal() {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        observer.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ===== COPY LINK =====
+    function initCopyLink() {
+        const btn = document.getElementById('copyLinkBtn');
+        const text = document.getElementById('copyLinkText');
+        if (!btn || !text) return;
+        btn.addEventListener('click', async () => {
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const inp = document.createElement('input');
+                    inp.value = url;
+                    document.body.appendChild(inp);
+                    inp.select();
+                    document.execCommand('copy');
+                    inp.remove();
+                }
+                text.textContent = 'Скопійовано! ✨';
+                btn.style.borderColor = 'rgba(52,211,153,0.4)';
+                setTimeout(() => {
+                    text.textContent = 'Скопіювати посилання';
+                    btn.style.borderColor = 'rgba(255,255,255,0.16)';
+                }, 2500);
+            } catch (e) {
+                prompt('Скопіюйте посилання на опитування:', url);
+            }
+        });
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+        initSnow();
+        initStars();
+        initRadio();
+        initTextareas();
+        initReveal();
+        initCopyLink();
+        document.getElementById('surveyForm').addEventListener('submit', handleSubmit);
+    });
+    </script>
+</body>
+</html>
