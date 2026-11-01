@@ -91,16 +91,45 @@
     <section class="section about" id="about">
         <div class="container">
             <div class="about-grid reveal">
-                <div class="about-text">
-                    <h2 data-i18n="about.title">Що це таке?</h2>
-                    <p class="lead" data-i18n="about.lead">Чотири дні в горах — щоб провести час разом як сім'я,
+                <div class="about-card">
+                    <div class="about-card-badge">
+                        <span class="badge-dot">❄️</span>
+                        <span data-i18n="about.badge">Про табір 2027</span>
+                    </div>
+                    <h2 class="about-title" data-i18n="about.title">Що це таке?</h2>
+                    <p class="about-lead" data-i18n="about.lead">Чотири дні в горах — щоб провести час разом як сім'я,
                         навчитися новому і зміцнити
                         стосунки в оточенні інших молодих пар.</p>
-                    <p data-i18n="about.text1">Це не просто відпочинок. Не тільки навчання. Не лише спорт.</p>
-                    <p data-i18n="about.text2" data-i18n-html="true">Це <strong>час для вашої сімʼї</strong> — для
-                        активного відпочинку, практичних тренінгів з
-                        фінансів та
-                        служіння, і глибокого спілкування з Богом та одне з одним.</p>
+                    
+                    <div class="about-pills">
+                        <span class="about-pill">
+                            <span class="pill-dot">✦</span>
+                            <span data-i18n="about.pill1">Не просто відпочинок</span>
+                        </span>
+                        <span class="about-pill">
+                            <span class="pill-dot">✦</span>
+                            <span data-i18n="about.pill2">Більше, ніж навчання</span>
+                        </span>
+                        <span class="about-pill">
+                            <span class="pill-dot">✦</span>
+                            <span data-i18n="about.pill3">Не лише спорт</span>
+                        </span>
+                    </div>
+
+                    <div class="about-callout">
+                        <div class="callout-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <p class="callout-text" data-i18n="about.text2" data-i18n-html="true">Це <strong>час для вашої сімʼї</strong> — для
+                            активного відпочинку, практичних тренінгів з
+                            фінансів та
+                            служіння, і глибокого спілкування з Богом та одне з одним.</p>
+                    </div>
                 </div>
                 <div class="about-features">
                     <!-- Feature 1 -->
@@ -936,9 +965,10 @@
 
     <!-- Sticky CTA -->
     <div class="sticky-cta" id="stickyCta">
-        <a href="#register" class="btn btn-primary">
-            <span data-i18n="register.submit">Залишити заявку</span>
-            <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <a href="#register" class="sticky-cta-btn">
+            <span class="sticky-icon">✨</span>
+            <span class="sticky-text" data-i18n="sticky.btn">Попередня реєстрація 2027</span>
+            <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
             </svg>
