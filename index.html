@@ -16,6 +16,43 @@
     <link rel="stylesheet" href="styles.css?v=2027">
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+    <style>
+        #formSuccess {
+            padding: clamp(2rem, 7vw, 4rem) clamp(.75rem, 4vw, 2rem);
+        }
+        #formSuccess .telegram-group-btn {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 20rem;
+            min-height: 3.25rem;
+            gap: .625rem;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(155, 221, 255, .36);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #17628e, #124969);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, .22);
+            color: #fff;
+            line-height: 1.25;
+            transition: background .2s ease, box-shadow .2s ease;
+        }
+        #formSuccess .telegram-group-btn span { min-width: 0; overflow-wrap: anywhere; }
+        #formSuccess .telegram-group-btn svg {
+            flex: 0 0 1.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        #formSuccess .telegram-group-btn:hover {
+            transform: none;
+            background: linear-gradient(135deg, #1a6c9b, #165374);
+        }
+        #formSuccess .telegram-group-btn:focus-visible {
+            outline: 2px solid #b9e8ff;
+            outline-offset: 4px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #formSuccess .telegram-group-btn { transition: none; }
+        }
+    </style>
 </head>
 
 <body class="alternative-design">
@@ -914,9 +951,9 @@
                         </svg>
                         <h3 data-i18n="register.success.title">Дякуємо за попередній запис!</h3>
                         <p data-i18n="register.success.message">Заявку отримано. Місце вважається заброньованим лише після повної оплати.</p>
-                        <a href="https://t.me/+FbfvN8KXZiAxMWRi" target="_blank" rel="noopener"
+                        <a href="https://t.me/+4scBE3xAGm43YTJi" target="_blank" rel="noopener noreferrer"
                             class="telegram-group-btn">
-                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
                                 <path
                                     d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
                             </svg>
