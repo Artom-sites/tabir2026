@@ -42,6 +42,8 @@
             line-height: 1.25;
             transition: background .2s ease, box-shadow .2s ease;
         }
+        .camp-form-hint { margin: .4rem 0 0; font-size: .86rem; line-height: 1.45; }
+        .camp-invite-hint { max-width: 24rem; margin: .8rem auto 0; }
         #formSuccess .telegram-group-btn span { min-width: 0; overflow-wrap: anywhere; }
         #formSuccess .telegram-group-btn svg {
             flex: 0 0 1.25rem;
@@ -454,9 +456,9 @@
                     </div></div>
                 </div>
                 <div class="speaker-card reveal">
-                    <div class="speaker-photo speaker-photo-placeholder" aria-hidden="true"><span class="placeholder-icon">ВЄ</span></div>
+                    <div class="speaker-photo"><img src="media/speaker-vitaliy.jpg" alt="" loading="lazy"></div>
                     <div class="speaker-content"><div class="speaker-info">
-                        <h3 data-i18n="speaker.speaker2.name">Віталій Єрьоменко</h3>
+                        <h3 data-i18n="speaker.speaker2.name">Віталій Єременко</h3>
                         <div class="speaker-topics"><ul><li><span data-i18n="speaker.speaker2.topic1">Авраам і Сара</span></li></ul></div>
                     </div></div>
                 </div>
@@ -780,7 +782,7 @@
                         <span class="accordion-icon"></span>
                     </button>
                     <div class="accordion-content">
-                        <p data-i18n="faq.q5.answer" data-i18n-html="true">Вартість участі: <del>500 €</del> <strong>300 €</strong>. Знижка 200 €. Місце вважається заброньованим лише після повної оплати.</p>
+                        <p data-i18n="faq.q5.answer" data-i18n-html="true">За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Місце вважається заброньованим лише після повної оплати.</p>
                     </div>
                 </div>
 
@@ -819,7 +821,7 @@
                 <div class="register-content">
                     <div class="season-badge" data-i18n="register.badge">🏔️ Сезон 2027 • Попередня реєстрація</div>
                     <h2 data-i18n="register.title">Забронюйте місце на 2027 рік</h2>
-                    <p class="register-subtitle" data-i18n="register.subtitle" data-i18n-html="true">Вартість участі: <del>500 €</del> <strong>300 €</strong>. Знижка 200 €. Реєстрація до <strong>25 грудня 2026 року включно</strong>. До 30 учасників. Місце вважається заброньованим лише після повної оплати.</p>
+                    <p class="register-subtitle" data-i18n="register.subtitle" data-i18n-html="true">За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Реєстрація до <strong>25 грудня 2026 року включно</strong>. До 30 учасників. Місце вважається заброньованим лише після повної оплати.</p>
 
                     <form class="registration-form" id="registrationForm">
                         <!-- Інформація про пару -->
@@ -842,7 +844,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="phone" data-i18n="register.form.phone">Телефон *</label>
+                                <label for="phone" data-i18n="register.form.phone">Основний контактний номер *</label>
                                 <div class="phone-input-wrapper">
                                     <div class="country-selector" id="countrySelector">
                                         <span class="country-flag" id="selectedFlag">🇩🇪</span>
@@ -866,6 +868,12 @@
                                         data-i18n-placeholder="register.form.phonePlaceholder">
                                     <input type="hidden" id="phoneCountry" name="phoneCountry" value="germany">
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="partnerPhone" data-i18n="register.form.partnerPhone">Номер чоловіка або дружини (необов’язково)</label>
+                                <input type="tel" id="partnerPhone" inputmode="tel" placeholder="+49 170 1234567"
+                                    pattern="\+[1-9]( *[0-9]){6,14}" maxlength="25" aria-describedby="partnerPhoneHint">
+                                <p id="partnerPhoneHint" class="camp-form-hint" data-i18n="register.form.partnerPhoneHint">Вкажіть номер з кодом країни, лише за згодою чоловіка чи дружини. Його побачать організатори.</p>
                             </div>
                         </div>
 
@@ -921,8 +929,9 @@
                                 <path
                                     d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
                             </svg>
-                            <span data-i18n="register.success.joinGroup">Приєднатися</span>
+                            <span data-i18n="register.success.joinGroup">Приєднатися до групи</span>
                         </a>
+                        <p class="camp-form-hint camp-invite-hint" data-i18n="register.success.invitePartner">Після вступу до Telegram-групи перешліть запрошення чоловікові або дружині, щоб обоє отримували оновлення.</p>
                     </div>
                 </div>
             </div>
@@ -970,10 +979,16 @@
                 if (typeof payload?.text === 'string' &&
                     payload.text.startsWith('🎿 <b>Новий попередній запис на табір 2027!</b>') &&
                     payload.reply_markup?.inline_keyboard?.[0]?.[0]?.text === '💬 Написати в Telegram') {
-                    const text = payload.text.replace(
+                    let text = payload.text.replace(
                         /(^|\n)(📱 <b>Телефон:<\/b> )(\+(?:49|380))(?:[ \t]*\3)+(?=[ \t()0-9-])/,
                         '$1$2$3'
                     );
+                    const number = (document.getElementById('partnerPhone')?.value || '').replace(/ /g, '');
+                    if (/^\+[1-9]\d{6,14}$/.test(number)) {
+                        text = text.replace(/(^|\n)(📱 <b>Телефон:<\/b>[^\n]*)/, (_, start, line) =>
+                            start + line + '\n📞 <b>Другий контакт (чоловік або дружина):</b> ' + number
+                        );
+                    }
                     if (text !== payload.text) {
                         return originalFetch.call(this, resource, {
                             ...options, body: JSON.stringify({ ...payload, text })
@@ -986,6 +1001,42 @@
     })();
     </script>
     <script src="camp-2027.js?v=4"></script>
+    <script>
+    (() => {
+        const copy = {
+        "ua": {
+                "price": "За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Місце вважається заброньованим лише після повної оплати.",
+                "register": "За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Реєстрація до <strong>25 грудня 2026 року включно</strong>. До 30 учасників. Місце вважається заброньованим лише після повної оплати.",
+                "name": "Віталій Єременко",
+                "phone": "Основний контактний номер *",
+                "partner": "Номер чоловіка або дружини (необов’язково)",
+                "hint": "Вкажіть номер з кодом країни, лише за згодою чоловіка чи дружини. Його побачать організатори.",
+                "invite": "Після вступу до Telegram-групи перешліть запрошення чоловікові або дружині, щоб обоє отримували оновлення.",
+                "join": "Приєднатися до групи"
+        },
+        "ru": {
+                "price": "За супружескую пару: <del>500 €</del> <strong>300 €</strong>. Церковь покрывает 200 € (40%). Место считается забронированным только после полной оплаты.",
+                "register": "За супружескую пару: <del>500 €</del> <strong>300 €</strong>. Церковь покрывает 200 € (40%). Регистрация до <strong>25 декабря 2026 года включительно</strong>. До 30 участников. Место считается забронированным только после полной оплаты.",
+                "name": "Виталий Еременко",
+                "phone": "Основной контактный номер *",
+                "partner": "Номер мужа или жены (необязательно)",
+                "hint": "Укажите номер с кодом страны только с согласия мужа или жены. Его увидят организаторы.",
+                "invite": "После вступления в Telegram-группу перешлите приглашение мужу или жене, чтобы оба получали обновления.",
+                "join": "Присоединиться к группе"
+        }
+};
+        for (const [lang, words] of Object.entries(copy)) {
+            const t = translations[lang];
+            t.speaker.speaker2.name = words.name;
+            t.faq.q5.answer = words.price;
+            t.register.subtitle = words.register;
+            Object.assign(t.register.form, {
+                phone: words.phone, partnerPhone: words.partner, partnerPhoneHint: words.hint
+            });
+            Object.assign(t.register.success, { joinGroup: words.join, invitePartner: words.invite });
+        }
+    })();
+    </script>
 </body>
 
 </html>
