@@ -991,6 +991,36 @@
     </div>
 
     <script src="script.js"></script>
+
+    <script>
+    // Keep the registration keyboard URL and the Sheets payload unchanged.
+    (() => {
+        const originalFetch = window.fetch;
+        window.fetch = function (resource, options) {
+            if (typeof resource === 'string' &&
+                resource.startsWith('https://api.telegram.org/bot') &&
+                resource.endsWith('/sendMessage') &&
+                options?.method === 'POST' && typeof options.body === 'string') {
+                let payload;
+                try { payload = JSON.parse(options.body); } catch { /* Let fetch handle it. */ }
+                if (typeof payload?.text === 'string' &&
+                    payload.text.startsWith('🎿 <b>Новий попередній запис на табір 2027!</b>') &&
+                    payload.reply_markup?.inline_keyboard?.[0]?.[0]?.text === '💬 Написати в Telegram') {
+                    const text = payload.text.replace(
+                        /(^|\n)(📱 <b>Телефон:<\/b> )(\+(?:49|380))(?:[ \t]*\3)+(?=[ \t()0-9-])/,
+                        '$1$2$3'
+                    );
+                    if (text !== payload.text) {
+                        return originalFetch.call(this, resource, {
+                            ...options, body: JSON.stringify({ ...payload, text })
+                        });
+                    }
+                }
+            }
+            return originalFetch.apply(this, arguments);
+        };
+    })();
+    </script>
     <script src="camp-2027.js?v=4"></script>
 </body>
 
