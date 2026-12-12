@@ -4,11 +4,12 @@ PRODID:-//Winter Camp//Tabir 2027//UK
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-DTSTART:20270104T120000Z
-DTEND:20270107T140000Z
-DTSTAMP:20261101T120000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+DTSTAMP:20261212T190000Z
+SEQUENCE:1
 UID:wintercamp2027@tabir2026.site
-SUMMARY:Зимовий Табір 2027 для молодих сімей
+SUMMARY:Початок зимового табору 2027
 DESCRIPTION:Християнський табір 2027 для молодих пар — лижі\, спорт\, тренінги та духовне зростання разом.
 LOCATION:Willingen\, Germany
 URL:https://tabir2026.site/
