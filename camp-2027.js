@@ -2,6 +2,8 @@
 (() => {
     const changes = {
     "ua": {
+        "register.closed.message": "Реєстрація тривала до 25 грудня 2026 року включно.",
+        "register.closed.title": "Реєстрацію закрито",
         "page.title": "Зимовий табір 2027 для сімейних пар церкви Харзевінкель",
         "hero.title": "Зимовий табір<br><em>для сімейних пар церкви Харзевінкель</em>",
         "hero.subtitle": "Християнський табір для сімейних пар церкви Харзевінкель. Лижі, спорт, тренінги та духовне зростання разом.",
@@ -26,13 +28,15 @@
             "question": "Чи потрібно брати постільну білизну із собою?",
             "answer": "Так, постільну білизну потрібно взяти із собою."
         },
-        "faq.q5.answer": "Вартість участі: <strong>300 €</strong>. Місце вважається заброньованим лише після повної оплати.",
-        "register.subtitle": "Вартість участі: 300 €. До 30 учасників. Місце вважається заброньованим лише після повної оплати.",
+        "faq.q5.answer": "Вартість участі: <del>500 €</del> <strong>300 €</strong>. Знижка 200 €. Місце вважається заброньованим лише після повної оплати.",
+        "register.subtitle": "Вартість участі: <del>500 €</del> <strong>300 €</strong>. Знижка 200 €. Реєстрація до <strong>25 грудня 2026 року включно</strong>. До 30 учасників. Місце вважається заброньованим лише після повної оплати.",
         "register.note": "Подання заявки не гарантує місця.",
         "register.success.message": "Заявку отримано. Місце вважається заброньованим лише після повної оплати.",
         "modals.calendar.text": "Початок табору: 18 січня 2027"
     },
     "ru": {
+        "register.closed.message": "Регистрация была открыта до 25 декабря 2026 года включительно.",
+        "register.closed.title": "Регистрация закрыта",
         "page.title": "Зимний лагерь 2027 для супружеских пар церкви в Харзевинкеле",
         "hero.title": "Зимний лагерь<br><em>для супружеских пар церкви в Харзевинкеле</em>",
         "hero.subtitle": "Христианский лагерь для супружеских пар церкви в Харзевинкеле. Лыжи, спорт, тренинги и духовный рост вместе.",
@@ -57,8 +61,8 @@
             "question": "Нужно ли брать с собой постельное бельё?",
             "answer": "Да, постельное бельё нужно взять с собой."
         },
-        "faq.q5.answer": "Стоимость участия: <strong>300 €</strong>. Место считается забронированным только после полной оплаты.",
-        "register.subtitle": "Стоимость участия: 300 €. До 30 участников. Место считается забронированным только после полной оплаты.",
+        "faq.q5.answer": "Стоимость участия: <del>500 €</del> <strong>300 €</strong>. Скидка 200 €. Место считается забронированным только после полной оплаты.",
+        "register.subtitle": "Стоимость участия: <del>500 €</del> <strong>300 €</strong>. Скидка 200 €. Регистрация до <strong>25 декабря 2026 года включительно</strong>. До 30 участников. Место считается забронированным только после полной оплаты.",
         "register.note": "Подача заявки не гарантирует место.",
         "register.success.message": "Заявка получена. Место считается забронированным только после полной оплаты.",
         "modals.calendar.text": "Начало лагеря: 18 января 2027"
@@ -72,4 +76,34 @@
             section[leaf] = value;
         }
     }
+})();
+
+;(() => {
+    const closesAt = Date.parse('2026-12-26T00:00:00+01:00');
+    const originalInit = initRegistrationForm;
+    initRegistrationForm = function () {
+        const form = document.getElementById('registrationForm');
+        if (!form) return originalInit();
+        const close = () => {
+            if (form.dataset.campClosed === 'true') return;
+            form.dataset.campClosed = 'true';
+            form.innerHTML = '<div class="registration-closed"><h3 data-i18n="register.closed.title"></h3><p data-i18n="register.closed.message"></p></div>';
+            updateLanguage(currentLang);
+        };
+        const remaining = () => closesAt - Date.now();
+        form.addEventListener('submit', event => {
+            if (remaining() > 0) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            close();
+        }, true);
+        if (remaining() <= 0) { close(); return; }
+        originalInit();
+        const check = () => {
+            const ms = remaining();
+            if (ms <= 0) close();
+            else setTimeout(check, Math.min(ms, 2147483647));
+        };
+        check();
+    };
 })();
