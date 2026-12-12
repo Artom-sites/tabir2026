@@ -43,6 +43,8 @@
             transition: background .2s ease, box-shadow .2s ease;
         }
         .camp-form-hint { margin: .4rem 0 0; font-size: .86rem; line-height: 1.45; }
+        #campChildrenHint { display: none; margin: .15rem 0 .85rem; }
+        #campChildrenSection:has(.child-entry) #campChildrenHint { display: block; }
         .camp-invite-hint { max-width: 24rem; margin: .8rem auto 0; }
         #formSuccess .telegram-group-btn span { min-width: 0; overflow-wrap: anywhere; }
         #formSuccess .telegram-group-btn svg {
@@ -749,8 +751,7 @@
                         <span class="accordion-icon"></span>
                     </button>
                     <div class="accordion-content">
-                        <p data-i18n="faq.q2.answer" data-i18n-html="true"><strong>Так.</strong> Вкажіть інформацію про
-                            дітей у додатковій інформації при реєстрації.</p>
+                        <p data-i18n="faq.q2.answer" data-i18n-html="true"><strong>Так.</strong> Додайте дітей у формі реєстрації. Діти старші за 2 роки: доплата 200 € за дитину. Діти до 2 років: безкоштовно, без окремого спального місця. Якщо дитині рівно 2 роки, уточніть умови в організаторів.</p>
                     </div>
                 </div>
 
@@ -878,7 +879,7 @@
                         </div>
 
                         <!-- Інформація про дітей -->
-                        <div class="form-section">
+                        <div class="form-section" id="campChildrenSection">
                             <div class="form-section-header">
                                 <h3 class="form-section-title" data-i18n="register.form.children">Діти (якщо їдуть)</h3>
                                 <button type="button" class="btn-add-child" id="addChildBtn">
@@ -890,6 +891,7 @@
                                 </button>
                             </div>
 
+                            <p id="campChildrenHint" class="camp-form-hint" data-i18n="register.form.childPricing">Діти старші за 2 роки: доплата 200 € за дитину. Діти до 2 років: безкоштовно, без окремого спального місця. Якщо дитині рівно 2 роки, уточніть умови в організаторів.</p>
                             <div id="childrenContainer"></div>
                         </div>
 
@@ -1005,6 +1007,8 @@
     (() => {
         const copy = {
         "ua": {
+                "childrenFaq": "<strong>Так.</strong> Додайте дітей у формі реєстрації. Діти старші за 2 роки: доплата 200 € за дитину. Діти до 2 років: безкоштовно, без окремого спального місця. Якщо дитині рівно 2 роки, уточніть умови в організаторів.",
+                "childPricing": "Діти старші за 2 роки: доплата 200 € за дитину. Діти до 2 років: безкоштовно, без окремого спального місця. Якщо дитині рівно 2 роки, уточніть умови в організаторів.",
                 "price": "За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Місце вважається заброньованим лише після повної оплати.",
                 "register": "За сімейну пару: <del>500 €</del> <strong>300 €</strong>. Церква покриває 200 € (40%). Реєстрація до <strong>25 грудня 2026 року включно</strong>. До 30 учасників. Місце вважається заброньованим лише після повної оплати.",
                 "name": "Віталій Єременко",
@@ -1015,6 +1019,8 @@
                 "join": "Приєднатися до групи"
         },
         "ru": {
+                "childrenFaq": "<strong>Да.</strong> Добавьте детей в форме регистрации. Дети старше 2 лет: доплата 200 € за ребёнка. Дети младше 2 лет: бесплатно, без отдельного спального места. Если ребёнку ровно 2 года, уточните условия у организаторов.",
+                "childPricing": "Дети старше 2 лет: доплата 200 € за ребёнка. Дети младше 2 лет: бесплатно, без отдельного спального места. Если ребёнку ровно 2 года, уточните условия у организаторов.",
                 "price": "За супружескую пару: <del>500 €</del> <strong>300 €</strong>. Церковь покрывает 200 € (40%). Место считается забронированным только после полной оплаты.",
                 "register": "За супружескую пару: <del>500 €</del> <strong>300 €</strong>. Церковь покрывает 200 € (40%). Регистрация до <strong>25 декабря 2026 года включительно</strong>. До 30 участников. Место считается забронированным только после полной оплаты.",
                 "name": "Виталий Еременко",
@@ -1029,9 +1035,10 @@
             const t = translations[lang];
             t.speaker.speaker2.name = words.name;
             t.faq.q5.answer = words.price;
+            t.faq.q2.answer = words.childrenFaq;
             t.register.subtitle = words.register;
             Object.assign(t.register.form, {
-                phone: words.phone, partnerPhone: words.partner, partnerPhoneHint: words.hint
+                phone: words.phone, partnerPhone: words.partner, partnerPhoneHint: words.hint, childPricing: words.childPricing
             });
             Object.assign(t.register.success, { joinGroup: words.join, invitePartner: words.invite });
         }
