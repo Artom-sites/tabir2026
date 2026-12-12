@@ -7,10 +7,10 @@ BEGIN:VEVENT
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 DTSTAMP:20261212T190000Z
-SEQUENCE:1
+SEQUENCE:2
 UID:wintercamp2027@tabir2026.site
 SUMMARY:Початок зимового табору 2027
-DESCRIPTION:Християнський табір 2027 для молодих пар — лижі\, спорт\, тренінги та духовне зростання разом.
+DESCRIPTION:Християнський табір 2027 для сімейних пар церкви Харзевінкель — лижі\, спорт\, тренінги та духовне зростання разом.
 LOCATION:Willingen\, Germany
 URL:https://tabir2026.site/
 STATUS:CONFIRMED
