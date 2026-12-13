@@ -17,6 +17,14 @@
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
     <style>
+        /* Increase contrast behind the opening headline without changing the photo crop. */
+        .hero-bg {
+            background-image:
+                radial-gradient(ellipse 100% 60% at 50% -10%, rgba(56, 189, 248, .09) 0%, transparent 70%),
+                linear-gradient(180deg, rgba(5, 9, 20, .58) 0%, rgba(5, 9, 20, .46) 20%,
+                    rgba(5, 9, 20, .64) 45%, rgba(5, 9, 20, .79) 70%, rgba(4, 7, 15, .98) 100%),
+                url('media/hero-bg-2027.webp');
+        }
         /* Keep the mountain crop independent of mobile browser chrome. */
         @supports (height: 100lvh) {
             .hero-bg {
